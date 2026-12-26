@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36860329/README.md)
+[README.md](https://github.com/user-attachments/files/36862473/README.md)
 # Glintra-Chat
 
 [English](#glintra-chat) | [简体中文](#简体中文)
@@ -25,7 +25,7 @@ Glintra-Chat is an Android chat app built on top of the open-source [deepseek-ai
 
 ### Import / export (multi-format)
 - **Chatbox Markdown** (`.md`) import: speaker whitelist, `---` handling, image placeholders into attachments, header metadata, real empty AI replies preserved to match the "共 N 条" count.
-- **SimpleChat / Orbit Chat** archive (`.zip`): detects `format=simplechat-archive`, parses `markdown/*.md` (one conversation per file), skips the huge `backup.json`.
+- **ChatBox** archive (`.zip`): detects `format=simplechat-archive`, parses `markdown/*.md` (one conversation per file), skips the huge `backup.json`.
 - **Generic JSON** (`.json`): `messages` array with `role`/`content`/attachments, line numbers in syntax errors.
 - **Replacement / Merge** modes with `sha256(title + first message)` dedupe; atomic staging commit, rollback on failure; progress + statistics (sessions / messages / skipped).
 - **Handoff package** (交接包): pick any conversation in Settings → choose content range (last 10/20/50 rounds or all) → optional persona prompt → generate and **send directly into a new chat** (enforces a safe send limit to avoid OOM on long conversations).
@@ -92,7 +92,7 @@ Glintra-Chat 是一个安卓聊天 App，基于开源项目 [deepseek-ai/chat-de
 
 ### 导入 / 导出（多格式）
 - **Chatbox Markdown**（`.md`）导入：说话人白名单、`---` 处理、图片占位进附件、头部元信息、真实空 AI 回复保留以匹配「共 N 条」。
-- **SimpleChat / Orbit Chat** 归档（`.zip`）：识别 `format=simplechat-archive`，解析 `markdown/*.md`（每文件一个会话），跳过巨大的 `backup.json`。
+- **ChatBox** 归档（`.zip`）：识别 `format=simplechat-archive`，解析 `markdown/*.md`（每文件一个会话），跳过巨大的 `backup.json`。
 - **通用 JSON**（`.json`）：`messages` 数组含 `role`/`content`/附件，语法错误带行号。
 - **替换 / 合并**双模式 + `sha256(标题 + 首条消息)` 去重；原子暂存提交，失败整体回滚；进度 + 统计（会话/消息/跳过）。
 - **交接包**：设置里选择任意对话 → 选内容范围（最近 10/20/50 轮或全部）→ 可选人设 → 生成并**直接发送到新会话**（带安全发送上限，长对话不 OOM）。

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Glintra-Chat 应用主题（通用，API 29-30 也适用）。
+  Android 12+ 的启动画面属性放在 values-v31/themes.xml。
+-->
+<resources>
+    <style name="Theme.GlintraChat" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+
+    <!-- 启动主题：低版本退化为同一基础主题（深色窗口背景） -->
+    <style name="Theme.GlintraChat.Starting" parent="Theme.GlintraChat" />
+</resources>

@@ -1,0 +1,26 @@
+/*
+ * 语音模式下的录音频谱：作为「按住说话」按钮的背景层铺满按钮，
+ * 文字（按住/松开）在上层，避免与提示文字重叠。
+ * 普通输入框录音时（非语音模式）仍按输入框居中显示。
+ */
+.spectrum {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.bar {
+  flex-shrink: 0;
+  width: 2px;
+  height: 5px;
+  border-radius: 1px;
+  background-color: currentColor;
+  transform-origin: center;
+  will-change: transform;
+}

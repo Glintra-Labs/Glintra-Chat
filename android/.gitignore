@@ -1,0 +1,6 @@
+# 构建产物、keystore 与密码不入库
+build/
+keystore/
+app-*.apk
+Glintra-Chat-*.apk
+*.idsig

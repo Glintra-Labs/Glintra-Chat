@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  基础坑与跨版本清单（10–15）逐条落实：
+  1. 前端资源走 https://appassets.androidplatform.net（WebViewAssetLoader），不用 file://；
+  2. 文件选择回调把 content provider 文件复制到 app cache，再经 CacheFileProvider 交给 WebView；
+  3. 权限：RECORD_AUDIO + MODIFY_AUDIO_SETTINGS 都声明（只有前者会 NotReadableError）；
+  4. 导出下载走 JS 桥 → MediaStore「下载」目录；
+  6. origin 稳定：域名固定为 appassets.androidplatform.net，IndexedDB 数据不会失联；
+  10(29) 只用 SAF / MediaStore，不申请存储权限；
+  11(30) <queries> 声明 com.google.android.webview，用于版本检查；
+  12(31) MainActivity 显式 exported="true"；
+  13(33) 返回键用 OnBackInvokedDispatcher（Java 侧），低版本回退 onBackPressed；
+  15(35) 强制 edge-to-edge：按 WindowInsets 加 padding，不用 opt-out。
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.chatdemo.app">
+
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+
+    <queries>
+        <package android:name="com.google.android.webview" />
+        <!-- 拍照用系统相机（ACTION_IMAGE_CAPTURE，无需 CAMERA 权限）；Android 11+ 查询可用性需要声明 -->
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.GlintraChat.Starting">
+
+        <!--
+          平板适配：
+          - configChanges 全量声明：旋转 / 分屏 / 自由窗口 / 桌面模式（DeX）不重建 Activity，
+            WebView 与页面内草稿（内存）不丢；另有 onSaveInstanceState + restoreState 兜底；
+          - windowSoftInputMode="adjustResize"：软键盘弹出时视口收缩，配合前端 dvh/ime insets；
+          - resizeableActivity + 不锁方向：横竖屏、分屏都可用。
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|density|uiMode|fontScale|locale|layoutDirection"
+            android:windowSoftInputMode="adjustResize"
+            android:resizeableActivity="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          文件选择桥：onShowFileChooser 先把 SAF 选中的文件复制到 app cache，
+          再用 content:// 交给 WebView（避免 content provider 的随机读性能问题）。
+          拍照时作为 EXTRA_OUTPUT 的可写 URI 供系统相机写入，因此允许 URI 临时授权。
+        -->
+        <provider
+            android:name=".CacheFileProvider"
+            android:authorities="com.chatdemo.app.cache"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true" />
+</manifest>

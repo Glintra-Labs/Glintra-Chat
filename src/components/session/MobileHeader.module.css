@@ -1,0 +1,29 @@
+.header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  /* min-height：粗指针按钮放大到 48dp、系统字体放大时顶栏随之增高 */
+  min-height: 60px;
+  padding: 12px 10px 4px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: var(--dsw-font-s-strong-14);
+  /* 相对行高，系统字体放大时不裁切 */
+  line-height: 1.6em;
+  color: var(--dsw-alias-label-primary);
+}
+
+@media (pointer: coarse) {
+  .header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}

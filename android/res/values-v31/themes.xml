@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+（API 31+）启动画面（SplashScreen）显式配置：
+  系统默认用应用图标 + 窗口背景生成启动画面，并会缓存；更新后可能仍显示旧图标。
+  这里显式指定启动画面图标与背景，避免「进入一瞬间出现旧图标」。
+-->
+<resources>
+    <style name="Theme.GlintraChat.Starting" parent="Theme.GlintraChat">
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/splash_background</item>
+    </style>
+</resources>

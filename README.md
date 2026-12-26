@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36862473/README.md)
 # Glintra-Chat
 
 [English](#glintra-chat) | [简体中文](#简体中文)

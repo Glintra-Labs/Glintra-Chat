@@ -49,10 +49,13 @@ powershell -ExecutionPolicy Bypass -File .\android\build.ps1 -Mode release
 ```
 
 参数：`-NoVersionBump` 重打不递增版本号；`-SkipFrontend` 跳过前端构建（dist 已就绪）。
-每次打包自动递增 `versionCode`（version.properties），`versionName` = `1.0.<versionCode>`，
-设置页「关于」里可见。
+- `versionCode` 每次打包自动递增（`version.properties` 的 `code=`，用于覆盖安装）。
+- 用户可见版本名从 `version.properties` 的 `name=` 读取（如 `1.2.1`）；**每次发版把最后一位 +1**（`1.2.1 → 1.2.2 → ...`），需要改主版本时再改。
+- 产物：`android/Glintra-Chat-v<name>.apk`（正式）/ `android/Glintra-Chat-debug-v<name>.apk`（调试），
+  当前为 `android/Glintra-Chat-v1.2.1.apk`。
+- 设置页「关于」里可见版本名与 versionCode。
 
-产物（**软件名 + 版本号**）：`android/Glintra-Chat-v1.2.apk`（正式）/ `android/Glintra-Chat-debug-v1.2.apk`（调试）。
+产物（**软件名 + 版本号**）：`android/Glintra-Chat-v1.2.1.apk`（正式）/ `android/Glintra-Chat-debug-v1.2.1.apk`（调试）。
 打包时会清理旧的 `app-release.apk` / `app-debug.apk`，避免新旧混淆。
 
 ## 3. 签名管理（重要）
@@ -69,7 +72,7 @@ powershell -ExecutionPolicy Bypass -File .\android\build.ps1 -Mode release
 ## 4. 安装
 
 ```powershell
-adb install -r .\android\Glintra-Chat-v1.2.apk
+adb install -r .\android\Glintra-Chat-v1.2.1.apk
 # 或直接把 APK 传到设备/平板上点击安装（允许未知来源）
 ```
 

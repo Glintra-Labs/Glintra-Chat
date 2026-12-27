@@ -57,18 +57,21 @@ if (Test-Path $versionFile) {
     $props = @{}
     Get-Content $versionFile | ForEach-Object {
         if ($_ -match '^\s*(\w+)\s*=\s*(\d+)\s*$') { $props[$matches[1]] = [int]$matches[2] }
+        elseif ($_ -match '^\s*name\s*=\s*(\S+)\s*$') { $props['name'] = $matches[1] }
     }
     $versionCode = [int]$props['code']
+    $versionName = if ($props['name']) { [string]$props['name'] } else { '0.0.1' }
 } else {
     $versionCode = 1
+    $versionName = '0.0.1'
 }
 if (-not $NoVersionBump) {
     $versionCode += 1
 }
-# User-visible version is "1.2"; versionCode keeps increasing per build
-# (required for install-updates) and is not shown in the version name.
-$versionName = '1.2'
-"code=$versionCode" | Set-Content $versionFile -Encoding ascii
+# User-visible version is read from version.properties (name=), e.g. 1.2.1.
+# Bump the last number by 0.0.1 for each release (1.2.1 -> 1.2.2 -> ...);
+# versionCode keeps increasing per build (required for install-updates).
+"code=$versionCode`nname=$versionName" | Set-Content $versionFile -Encoding ascii
 Write-Host "== versionCode=$versionCode versionName=$versionName =="
 
 # ---------- frontend build ----------

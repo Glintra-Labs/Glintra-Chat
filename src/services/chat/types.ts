@@ -114,6 +114,8 @@ export type Session = {
   updatedAt: number
   /** 置顶时间（ms）；null 或 undefined 表示未置顶。置顶会话在列表中排在最前。 */
   pinnedAt?: number | null
+  /** 本会话专属的人设 / 提示词（system prompt 附加内容）；空表示使用默认。 */
+  systemPrompt?: string
   /** 包含所有分支的消息，按创建顺序存储。 */
   messages: Message[]
   /** undefined 表示线性消息列表；null 表示空会话。 */

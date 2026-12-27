@@ -521,6 +521,24 @@ export const removeSessions = async (ids: string[]): Promise<string[]> => {
   return removed
 }
 
+/**
+ * 设置会话专属的人设 / 提示词（system prompt 附加内容）。
+ * 空字符串表示清除（恢复默认 system）。写入会话并持久化，之后的请求生效。
+ */
+export const setSessionSystemPrompt = (id: string, systemPrompt: string) => {
+  if (get().importingHistory || deletingSessions.has(id)) {
+    return
+  }
+  const trimmed = systemPrompt.trim()
+  if (getSession(id)) {
+    updateSession(id, (session) => ({
+      ...session,
+      systemPrompt: trimmed || undefined,
+    }))
+    persist(id)
+  }
+}
+
 export const renameSession = (id: string, title: string) => {
   if (get().importingHistory || deletingSessions.has(id)) {
     return
@@ -1083,6 +1101,15 @@ const waitForRetry = (attempt: number, signal: AbortSignal) =>
   })
 
 /**
+ * 组合本轮请求的 system 提示：默认系统提示 + 会话专属人设（若有）。
+ * 人设放在默认系统提示之后，作为补充指令。
+ */
+const sessionSystemPrompt = (sessionId: string): string => {
+  const custom = getSession(sessionId)?.systemPrompt?.trim()
+  return custom ? `${SYSTEM_PROMPT}\n\n${custom}` : SYSTEM_PROMPT
+}
+
+/**
  * 请求并消费流：先补齐附件的 serverId，再发请求；流式增量按动画帧刷新内存，完成、失败或停止后落盘。
  * 补传失败时回复记为 upload 错误，可重试。
  * 服务端判定 file_id 失效时重新补传后重发，退避重试且次数有上限，超过则按原始报错收尾。
@@ -1128,7 +1155,8 @@ const streamReply = async (sessionId: string, initial: AssistantMessage, request
           useSettings.getState().apiKey ?? '',
           {
             model: initial.model ?? MODEL,
-            system: SYSTEM_PROMPT,
+            // 会话人设（systemPrompt）附加到默认系统提示之后；没有则用默认
+            system: sessionSystemPrompt(sessionId),
             messages,
             thinking: { type: initial.thinking ? 'enabled' : 'disabled' },
             // 思考强度（仅 DeepSeek 源、开启思考时发送；自定义 API 不携带）
